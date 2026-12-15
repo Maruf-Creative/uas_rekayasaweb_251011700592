@@ -1,0 +1,85 @@
+erDiagram
+    users ||--o| carts : "memiliki satu"
+    users ||--o{ orders : "memiliki banyak"
+    categories ||--o{ products : "memiliki banyak"
+    carts ||--o{ cart_items : "berisi"
+    products ||--o{ cart_items : "dimasukkan ke"
+    orders ||--o{ order_items : "berisi"
+    products ||--o{ order_items : "direferensikan (nullable)"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string phone
+        text address
+        string role
+        timestamp email_verified_at
+        string password
+        timestamps created_at_updated_at
+    }
+
+    categories {
+        bigint id PK
+        string name
+        string slug UK
+        text description
+        timestamps created_at_updated_at
+    }
+
+    products {
+        bigint id PK
+        bigint category_id FK
+        string name
+        string slug UK
+        string sku UK
+        text description
+        decimal price
+        int stock
+        string size
+        string image
+        string status
+        timestamp deleted_at
+        timestamps created_at_updated_at
+    }
+
+    carts {
+        bigint id PK
+        bigint user_id FK,UK
+        timestamps created_at_updated_at
+    }
+
+    cart_items {
+        bigint id PK
+        bigint cart_id FK
+        bigint product_id FK
+        int quantity
+        timestamps created_at_updated_at
+    }
+
+    orders {
+        bigint id PK
+        bigint user_id FK
+        string order_number UK
+        string recipient_name
+        string recipient_phone
+        text shipping_address
+        decimal total_price
+        string payment_method
+        string payment_status
+        string order_status
+        boolean stock_restored
+        text notes
+        timestamps created_at_updated_at
+    }
+
+    order_items {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        string product_name
+        decimal product_price
+        int quantity
+        decimal subtotal
+        timestamps created_at_updated_at
+    }
