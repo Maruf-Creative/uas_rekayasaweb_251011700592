@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "BatikNusantara REST API v1",
+    "_postman_id": "a9d6f4b2-7b4d-4d6f-9c2a-251011700592",
+    "description": "Koleksi RESTful API v1 untuk aplikasi e-commerce BatikNusantara (Laravel + Sanctum).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login API (Dapatkan Bearer Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@batiknusantara.id\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Login Berhasil",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login API berhasil.\",\n  \"data\": {\n    \"token\": \"1|exampleSanctumPlainTextToken\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Raden Mas Aditya\",\n      \"email\": \"admin@batiknusantara.id\",\n      \"role\": \"admin\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Daftar Produk (Filter & Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/products?search=Parang&per_page=6",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "products"],
+          "query": [
+            { "key": "search", "value": "Parang" },
+            { "key": "per_page", "value": "6" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Produk Ditemukan",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar produk berhasil diambil.\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"name\": \"Kemeja Batik Parang Sogan Lengan Panjang\",\n        \"slug\": \"kemeja-batik-parang-sogan-lengan-panjang\",\n        \"sku\": \"BN-KMP-001\",\n        \"price\": 385000,\n        \"price_formatted\": \"Rp 385.000\",\n        \"stock\": 24,\n        \"size\": \"M, L, XL\",\n        \"status\": \"active\"\n      }\n    ],\n    \"pagination\": {\n      \"current_page\": 1,\n      \"last_page\": 1,\n      \"per_page\": 6,\n      \"total\": 1\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Detail Produk",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "products", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Detail Produk",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil ditemukan.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Kemeja Batik Parang Sogan Lengan Panjang\",\n    \"sku\": \"BN-KMP-001\",\n    \"price\": 385000,\n    \"stock\": 24,\n    \"status\": \"active\"\n  }\n}"
+        },
+        {
+          "name": "404 Produk Tidak Ditemukan",
+          "status": "Not Found",
+          "code": 404,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Produk tidak ditemukan.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Tambah Produk (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Kemeja Batik Lereng Kusuma\",\n  \"sku\": \"BN-KMP-099\",\n  \"description\": \"Kemeja batik katun primisima motif Lereng Kusuma.\",\n  \"price\": 395000,\n  \"stock\": 12,\n  \"size\": \"M, L, XL\",\n  \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "products"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Produk Dibuat",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil dibuat.\",\n  \"data\": {\n    \"id\": 8,\n    \"name\": \"Kemeja Batik Lereng Kusuma\",\n    \"sku\": \"BN-KMP-099\",\n    \"price\": 395000,\n    \"stock\": 12\n  }\n}"
+        },
+        {
+          "name": "403 Bukan Admin",
+          "status": "Forbidden",
+          "code": 403,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Akses ditolak. Hanya admin yang memiliki izin.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Ubah Produk (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 410000,\n  \"stock\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/products/8",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "products", "8"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Produk Diperbarui",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 8,\n    \"price\": 410000,\n    \"stock\": 20\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Hapus Produk (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/products/8",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "products", "8"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Produk Dihapus",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil dihapus.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Daftar Kategori",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/categories",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "categories"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Daftar Kategori",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar kategori berhasil diambil.\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Kemeja Batik Pria\",\n      \"slug\": \"kemeja-batik-pria\",\n      \"products_count\": 2\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Checkout Pesanan (Pelanggan)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipient_name\": \"Siti Rahmawati\",\n  \"recipient_phone\": \"081298765432\",\n  \"shipping_address\": \"Jl. Malioboro No. 45, Yogyakarta\",\n  \"payment_method\": \"bank_transfer\",\n  \"notes\": \"Kemas dengan rapi\",\n  \"items\": [\n    { \"product_id\": 1, \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/checkout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "checkout"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Checkout Berhasil",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Checkout berhasil diproses.\",\n  \"data\": {\n    \"id\": 4,\n    \"order_number\": \"BN-20261215-ABC123\",\n    \"total_price\": 385000,\n    \"payment_method\": \"bank_transfer\",\n    \"order_status\": \"pending\"\n  }\n}"
+        },
+        {
+          "name": "422 Stok Tidak Mencukupi",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validasi input gagal.\",\n  \"data\": null,\n  \"errors\": {\n    \"stock\": [\"Stok produk tidak mencukupi.\"]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "9. Daftar Pesanan (Auth)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/orders",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Daftar Pesanan",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar pesanan berhasil diambil.\",\n  \"data\": {\n    \"items\": [],\n    \"pagination\": { \"current_page\": 1, \"last_page\": 1, \"per_page\": 10, \"total\": 0 }\n  }\n}"
+        },
+        {
+          "name": "401 Belum Terautentikasi",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Belum terautentikasi. Silakan login terlebih dahulu.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "10. Ringkasan Dashboard (Live API)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/dashboard/summary",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "dashboard", "summary"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Ringkasan Dashboard",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Ringkasan dashboard admin berhasil diambil.\",\n  \"data\": {\n    \"role\": \"admin\",\n    \"metrics\": {\n      \"total_products\": 7,\n      \"total_orders\": 3,\n      \"total_revenue\": 1975000\n    }\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
