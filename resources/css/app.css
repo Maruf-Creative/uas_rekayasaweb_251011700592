@@ -1,11 +1,534 @@
-@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+    --bn-cream: #F6F1E9;
+    --bn-beige: #D8C1A5;
+    --bn-brown: #754A32;
+    --bn-brown-hover: #5E3A26;
+    --bn-dark: #291B15;
+    --bn-dark-soft: #3B2820;
+    --bn-white: #FFFFFF;
+    --bn-muted: #5C473B;
+    --bn-border: #E5D7C6;
+    --bn-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --bn-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bn-cream);
+    color: var(--bn-dark);
+    font-family: var(--bn-font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, .font-serif-display {
+    font-family: var(--bn-font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--bn-dark);
+}
+
+/* Base interaction affordances and keyboard focus rings */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+.disabled {
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--bn-brown);
+    outline-offset: 2px;
+}
+
+.bg-dark-brown :focus-visible,
+.btn-bn-dark:focus-visible,
+.btn-bn-primary:focus-visible {
+    outline: 3px solid var(--bn-beige);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.75rem;
+    z-index: 1080;
+    background: var(--bn-dark);
+    color: var(--bn-white);
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 0.75rem;
+}
+
+/* Navbar */
+.bn-navbar {
+    background-color: rgba(246, 241, 233, 0.96);
+    border-bottom: 1px solid var(--bn-border);
+    padding-block: 0.75rem;
+}
+
+.bn-brand {
+    font-family: var(--bn-font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--bn-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.bn-nav-link {
+    color: var(--bn-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.55rem 0.9rem !important;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bn-nav-link:hover,
+.bn-nav-link.active {
+    color: var(--bn-brown);
+    background-color: rgba(216, 193, 165, 0.35);
+}
+
+/* Buttons with deliberate radius hierarchy (primary pill CTA vs rectangular form controls) */
+.btn-bn-dark {
+    background-color: var(--bn-dark);
+    border-color: var(--bn-dark);
+    color: var(--bn-white);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0.6rem 1.35rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-bn-dark:hover,
+.btn-bn-dark:active {
+    background-color: var(--bn-brown);
+    border-color: var(--bn-brown);
+    color: var(--bn-white);
+}
+
+.btn-bn-primary {
+    background-color: var(--bn-brown);
+    border-color: var(--bn-brown);
+    color: var(--bn-white);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 180ms ease;
+}
+
+.btn-bn-primary:hover,
+.btn-bn-primary:active {
+    background-color: var(--bn-dark);
+    border-color: var(--bn-dark);
+    color: var(--bn-white);
+}
+
+.btn-bn-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--bn-dark);
+    color: var(--bn-dark);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    border-radius: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.btn-bn-outline:hover,
+.btn-bn-outline:active {
+    background-color: var(--bn-dark);
+    color: var(--bn-white);
+}
+
+.btn-bn-cream {
+    background-color: var(--bn-cream);
+    border-color: var(--bn-cream);
+    color: var(--bn-dark);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0.6rem 1.35rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-bn-cream:hover {
+    background-color: var(--bn-beige);
+    border-color: var(--bn-beige);
+    color: var(--bn-dark);
+}
+
+/* Hero Banner */
+.bn-hero {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background-color: var(--bn-dark);
+    min-height: clamp(360px, 52vw, 540px);
+    display: flex;
+    align-items: flex-end;
+}
+
+.bn-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+/* Scrim ensures >= 4.5:1 text contrast over the lookbook photograph across the entire text region */
+.bn-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(41, 27, 21, 0.88) 0%,
+        rgba(41, 27, 21, 0.68) 46%,
+        rgba(41, 27, 21, 0.15) 100%
+    );
+}
+
+.bn-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    color: var(--bn-white);
+}
+
+.bn-hero-title {
+    color: var(--bn-white);
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.08;
+    margin-bottom: 0.9rem;
+}
+
+.bn-hero-subtitle {
+    color: var(--bn-cream);
+    font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+    margin-bottom: 1.5rem;
+}
+
+/* Editorial Highlight Row (inspired by reference middle row with deliberate contrast variation) */
+.bn-highlight-card {
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bn-highlight-dark {
+    background-color: var(--bn-dark);
+    color: var(--bn-cream);
+}
+
+.bn-highlight-dark h3 {
+    color: var(--bn-white);
+}
+
+.bn-highlight-beige {
+    background-color: var(--bn-beige);
+    color: var(--bn-dark);
+}
+
+.bn-highlight-white {
+    background-color: var(--bn-white);
+    border: 1px solid var(--bn-border);
+    color: var(--bn-dark);
+}
+
+/* Category & Product Cards */
+.bn-category-card {
+    background-color: var(--bn-white);
+    border: 1px solid var(--bn-border);
+    border-radius: 1.15rem;
+    padding: 0.75rem;
+    text-decoration: none;
+    color: var(--bn-dark);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bn-category-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--bn-brown);
+    box-shadow: 0 12px 24px rgba(41, 27, 21, 0.08);
+}
+
+.bn-category-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background-color: var(--bn-cream);
+    margin-bottom: 0.75rem;
+}
+
+.bn-category-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.bn-product-card {
+    background-color: var(--bn-white);
+    border: 1px solid var(--bn-border);
+    border-radius: 1.2rem;
+    padding: 0.85rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bn-product-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--bn-brown);
+    box-shadow: 0 14px 28px rgba(41, 27, 21, 0.08);
+}
+
+.bn-product-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background-color: var(--bn-cream);
+    margin-bottom: 0.9rem;
+}
+
+.bn-product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 240ms ease;
+}
+
+.bn-product-card:hover .bn-product-thumb img {
+    transform: scale(1.03);
+}
+
+.bn-product-title {
+    font-family: var(--bn-font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--bn-dark);
+    text-decoration: none;
+}
+
+.bn-product-title:hover {
+    color: var(--bn-brown);
+}
+
+.bn-price {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--bn-dark);
+}
+
+.bn-muted {
+    color: var(--bn-muted);
+}
+
+/* Form controls */
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 0.65rem;
+    border-color: var(--bn-border);
+    color: var(--bn-dark);
+    background-color: var(--bn-white);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bn-brown);
+    box-shadow: 0 0 0 0.2rem rgba(117, 74, 50, 0.2);
+}
+
+textarea.form-control {
+    min-height: 96px;
+}
+
+/* Surfaces */
+.bn-surface-card {
+    background-color: var(--bn-white);
+    border: 1px solid var(--bn-border);
+    border-radius: 1.15rem;
+}
+
+.bn-promo-banner {
+    background-color: var(--bn-dark);
+    color: var(--bn-cream);
+    border-radius: 1.5rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.bn-promo-banner h2 {
+    color: var(--bn-white);
+}
+
+/* Admin shell */
+.bn-admin-sidebar {
+    background-color: var(--bn-dark);
+    color: var(--bn-cream);
+    min-height: 100vh;
+}
+
+.bn-admin-link {
+    color: var(--bn-cream);
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 0.65rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.bn-admin-link:hover {
+    background-color: var(--bn-dark-soft);
+    color: var(--bn-white);
+}
+
+.bn-admin-link.active {
+    background-color: var(--bn-brown);
+    color: var(--bn-white);
+    font-weight: 600;
+}
+
+/* Footer */
+.bn-footer {
+    background-color: var(--bn-dark);
+    color: var(--bn-cream);
+    margin-top: 4rem;
+    padding-block: 3rem 2rem;
+}
+
+.bn-footer a {
+    color: var(--bn-beige);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+}
+
+.bn-footer a:hover {
+    color: var(--bn-white);
+    text-decoration: underline;
+}
+
+/* Pagination matching BatikNusantara palette */
+.pagination .page-link {
+    color: var(--bn-dark);
+    border-color: var(--bn-border);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--bn-brown);
+    border-color: var(--bn-brown);
+    color: var(--bn-white);
+}
+
+@media (max-width: 767.98px) {
+    .bn-hero {
+        min-height: 400px;
+    }
+
+    .bn-hero-scrim {
+        background: linear-gradient(
+            0deg,
+            rgba(41, 27, 21, 0.92) 0%,
+            rgba(41, 27, 21, 0.65) 55%,
+            rgba(41, 27, 21, 0.18) 100%
+        );
+    }
+
+    .bn-admin-sidebar {
+        min-height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
